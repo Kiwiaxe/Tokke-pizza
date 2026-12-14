@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {  Nunito } from "next/font/google"; /* умеет скачивать шрифты с гугл на этапе сборки проекта и отдавать их с сервера. */
 import "./globals.css";
+import {Header} from "@/components/shared"
 
 const nunito = Nunito({
   variable: "--font-nunito", //имя css переменной
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={nunito.className}> {/* готовый css класс, который применяет шрифт ко всему внутри элемента */}
         <main className='min-h-screen'> {/* это лайфхак: поисковики четко видят основной блок страницы, а сам контент всегда растянут миниум на 100% высоты экрана */}
+          <Header/>
           {children}
         </main>
       </body>
